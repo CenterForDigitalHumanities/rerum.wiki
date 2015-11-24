@@ -14,11 +14,12 @@ An `Essay` is constructed by a researcher to make extended statements, provide e
 * **Figures** enhance images in the same way Canvases do. A figure carries with it a simple exposure of an image resource with accompanying metadata and annotations.
 * **Charts** encompasses all visualizations of data. The resource data will be transformed simply by characterizing it as a class of chart, which can be displayed in the flow of the document.
 
-Once these resources are ordered appropriately, the `Essay` is connected to other resources by means of an annotation list. Each annotation on the list can be described to suggest display within the context of the `Essay` itself.
+Once these resources are ordered appropriately, the `Essay` is connected to other resources by means of an annotation list. Each list can be described to suggest display within the context of the `Essay` itself. As this is intended for display, it is not always necessary that the list be an actual list of annotation URIs, but it can be dynamically built with functions or rules such that "all annotations from this set tagged as `placeName`" are included in an index.
 
 * **Footnotes** intend an inline reference with some visual indicator that the segment identified has an available annotation. A dynamic webpage offers some variety in how this is visualized, but it should always be at least partly visible in its hidden state and easily visible (pop-up, modal, sidebar) on request. In a print style layout, the expectation is that the resource is dereferenced at least one step immediately following the parent section of the annotated resource.
-* **Endnotes** are more traditional  
+* **Endnotes** are more traditional for print and can be problematic in digital displays, depending on how they are handled. The assumed intent is to provide a discrete view within which the annotations are all referenced together but for which the evidence of a reference is always available. In print or screen, a notation like a footnote should be available, but the invoking of that link will either lead to another page or a pop-up that contains all the endnote references together.
+* **Indices** are stealthier than either type of note, since they may not display obvious links into the list of references, but seek to make simple sets of annotations available. Like endnotes, indices may not be displayed by default, but are often called up through specific request.
+* **Commentary** is the sort of parallel gloss seen in many manuscripts. Whether displayed interlinearly or in an adjacent column, these annotations are always resolved and at least basically visible while viewing the most default view of the document. This may be editorial comment, translation, gloss or other content.
+* **Metadata** is the type of description that has been traditionally located in header space, to be tied to the object in general, but simply styled. Either understated or hidden behind a sort of (info) icon, as in Mirador, these annotations should just me resolved and displayed. Some sets of metadata, however, will also include transformation or alternative service information, allowing TEI to become MODS or some other vocabulary translation for the convenience of specific tools or aggregators.
 
-## Chart
-
-## Figures
+_N.B._: Each of these types are not intended to carry their own semantics, but only to imply display. Each list or annotation within it must convey enough meaning to validate its own inclusion.
